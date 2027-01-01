@@ -348,21 +348,21 @@ split-on-trailing-comma = false
     "builtin-attribute-shadowing",
     "dunder-function-name",
     "eval",
-    "function-call-in-default-argument",
+    "function-call-in-parameter-default",
     "global-statement",
     "global-variable-not-assigned",
     "import-outside-top-level",
-    "invalid-argument-name",
-    "invalid-function-name",
     "late-future-import",
     "magic-value-comparison",
-    "missing-f-string-syntax",
     "mixed-case-variable-in-class-scope",
     "mixed-case-variable-in-global-scope",
     "module-import-not-at-top-of-file",
     "non-ascii-name",
+    "non-lowercase-function-name",
+    "non-lowercase-parameter-name",
     "non-lowercase-variable-in-function",
     "non-self-return-type",
+    "possibly-missing-f-string-prefix",
     "redefined-for-or-with-target",
     "too-many-blank-lines",
     "unnecessary-collection-call",
@@ -448,14 +448,14 @@ rules.import-not-found = "ignore"
 include = ["docs/adr/**/*.ipynb"]
 rules.invalid-argument-type = "ignore"
 rules.invalid-assignment = "ignore"
-rules.invalid-return-type = "ignore"
+rules.invalid-explicit-return = "ignore"
 rules.missing-attribute = "ignore"
 rules.no-matching-overload = "ignore"
 
 [[tool.ty.overrides]]
 include = ["docs/adr/002/composition.ipynb"]
-rules.call-non-callable = "ignore"
-rules.empty-body = "ignore"
+rules.not-callable = "ignore"
+rules.invalid-implicit-return-in-function-with-stub-body = "ignore"
 
 [tool.ty.rules]
 division-by-zero = "warn"
