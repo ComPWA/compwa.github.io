@@ -19,7 +19,7 @@ Source = "https://github.com/ComPWA/compwa.github.io"
 
 [dependency-groups]
 dev = [
-    "ruff",
+    "ruff>=0.17.7",
     "ty",
     { include-group = "doc" },
     { include-group = "jupyter" },
@@ -290,19 +290,20 @@ ignore = [
     "FBT",
     "PTH",
     "any-type",
-    "if-else-block-instead-of-if-exp",
-    "incorrect-blank-line-before-class",
+    "docstring-section-name-without-colon",
+    "if-else-assignment-to-same-variable",
+    "incorrect-blank-line-before-class-docstring",
     "line-too-long",
     "logging-f-string",
+    "manual-path-read",
+    "manual-path-write",
     "missing-copyright-notice",
-    "missing-dashed-underline-after-section",
-    "missing-section-name-colon",
+    "missing-docstring-section-underline",
     "missing-trailing-comma",
-    "multi-line-summary-second-line",
+    "multiline-docstring-summary-on-first-line",
     "non-empty-init-module",
     "private-member-access",
     "pytest-fixture-incorrect-parentheses-style",
-    "read-whole-file",
     "reimplemented-starmap",
     "single-line-implicit-string-concatenation",
     "undocumented-magic-method",
@@ -311,7 +312,6 @@ ignore = [
     "undocumented-public-init",
     "undocumented-public-method",
     "unspecified-encoding",
-    "write-whole-file",
 ]
 select = ["ALL"]
 task-tags = ["cspell"]
@@ -347,23 +347,23 @@ split-on-trailing-comma = false
     "assert",
     "builtin-attribute-shadowing",
     "dunder-function-name",
-    "function-call-in-default-argument",
+    "eval",
+    "function-call-in-parameter-default",
     "global-statement",
     "global-variable-not-assigned",
     "import-outside-top-level",
-    "invalid-argument-name",
-    "invalid-function-name",
     "late-future-import",
     "magic-value-comparison",
-    "missing-f-string-syntax",
     "mixed-case-variable-in-class-scope",
     "mixed-case-variable-in-global-scope",
     "module-import-not-at-top-of-file",
     "non-ascii-name",
+    "non-lowercase-function-name",
+    "non-lowercase-parameter-name",
     "non-lowercase-variable-in-function",
     "non-self-return-type",
-    "redefined-loop-name",
-    "suspicious-eval-usage",
+    "possibly-missing-f-string-prefix",
+    "redefined-for-or-with-target",
     "too-many-blank-lines",
     "unnecessary-collection-call",
     "useless-expression",
@@ -373,18 +373,24 @@ split-on-trailing-comma = false
 "**/003.ipynb" = ["function-uses-loop-variable", "import-private-name"]
 "**/009.ipynb" = ["repeated-append"]
 "**/010.ipynb" = ["repeated-append"]
-"**/011.ipynb" = ["import-private-name", "no-self-use"]
+"**/011.ipynb" = [
+    "import-private-name",
+    "unused-self",
+]
 "**/014.ipynb" = ["import-private-name"]
 "**/016.ipynb" = ["import-private-name"]
 "**/021.ipynb" = ["unsorted-imports"]
 "**/022.ipynb" = ["import-private-name"]
 "**/024.ipynb" = [
-    "lambda-assignment",
     "ambiguous-variable-name",
-    "suspicious-eval-usage"
+    "eval",
+    "lambda-assignment",
 ]
 "**/025.ipynb" = ["lambda-assignment"]
-"**/98*.ipynb" = ["lambda-assignment", "no-self-use"]
+"**/98*.ipynb" = [
+    "lambda-assignment",
+    "unused-self",
+]
 "docs/*" = [
     "D",
     "assert",
@@ -396,7 +402,7 @@ split-on-trailing-comma = false
 "docs/conf.py" = [
     "builtin-variable-shadowing",
     "import-private-name",
-    "redefined-loop-name",
+    "redefined-for-or-with-target",
     "undocumented-public-module",
 ]
 
@@ -421,7 +427,7 @@ key-empty = "off"
 
 [[tool.tombi.schemas]]
 root = "tool.compwa.policy"
-path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.7/compwa-policy.schema.json"
+path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.13/compwa-policy.schema.json"
 include = ["pyproject.toml"]
 
 [[tool.ty.overrides]]
@@ -442,14 +448,14 @@ rules.import-not-found = "ignore"
 include = ["docs/adr/**/*.ipynb"]
 rules.invalid-argument-type = "ignore"
 rules.invalid-assignment = "ignore"
-rules.invalid-return-type = "ignore"
+rules.invalid-explicit-return = "ignore"
 rules.missing-attribute = "ignore"
 rules.no-matching-overload = "ignore"
 
 [[tool.ty.overrides]]
 include = ["docs/adr/002/composition.ipynb"]
-rules.call-non-callable = "ignore"
-rules.empty-body = "ignore"
+rules.not-callable = "ignore"
+rules.invalid-implicit-return-in-function-with-stub-body = "ignore"
 
 [tool.ty.rules]
 division-by-zero = "warn"

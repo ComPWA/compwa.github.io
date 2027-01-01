@@ -1,7 +1,6 @@
 {
   "[git-commit]": {
-    "editor.rulers": [72],
-    "rewrap.wrappingColumn": 72
+    "editor.rulers": [72]
   },
   "[json]": {
     "editor.wordWrap": "on"
@@ -39,7 +38,6 @@
   "python.terminal.activateEnvironment": false,
   "python.testing.pytestEnabled": false,
   "redhat.telemetry.enabled": false,
-  "rewrap.wrappingColumn": 88,
   "ruff.enable": true,
   "ruff.importStrategy": "fromEnvironment",
   "ruff.organizeImports": true,
