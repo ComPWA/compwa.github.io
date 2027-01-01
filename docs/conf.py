@@ -18,6 +18,7 @@ set_intersphinx_version_remapping({
         "8.12.3": "8.12.1",
     },
     "matplotlib": {"3.5.1": "3.5.0"},
+    "numpy": {"2.6.0": "2.5.4"},
 })
 
 BRANCH = _get_commit_sha()
